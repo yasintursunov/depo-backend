@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Google ile giriş</title>
+<p>Oturum açılıyor…</p>
+<script nonce="{{nonce}}">
+  if (window.opener && !window.opener.closed) {
+    window.opener.postMessage({type: 'oauth', payload: {{payload}}}, {{origin}});
+    window.close();
+  } else {
+    window.location.replace({{callback}});
+  }
+</script>
+</html>
